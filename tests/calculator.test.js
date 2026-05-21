@@ -1,4 +1,10 @@
-const { add, subtract, multiply, divide } = require("../src/calculator");
+const {
+  add,
+  subtract,
+  multiply,
+  divide,
+  average,
+} = require("../src/calculator");
 
 describe("calculator", () => {
   test("adds two numbers", () => {
@@ -19,5 +25,15 @@ describe("calculator", () => {
 
   test("throws when dividing by zero", () => {
     expect(() => divide(10, 0)).toThrow("Cannot divide by zero");
+  });
+
+  test("calculates average of numbers", () => {
+    expect(average([2, 4, 6, 8])).toBe(5);
+  });
+
+  test("throws when calculating average of empty array", () => {
+    expect(() => average([])).toThrow(
+      "Cannot calculate average of empty array",
+    );
   });
 });
